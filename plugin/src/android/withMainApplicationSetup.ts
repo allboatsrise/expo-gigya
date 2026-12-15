@@ -22,7 +22,22 @@ export const withMainApplicationSetup: ConfigPlugin = (config) => {
     config.modResults.contents = mergeContents({
       src: config.modResults.contents,
       newSrc: [
-        'GigyaSdkModule.setSchema(this, GigyaAccount::class.java)',
+        '',
+        'class ExpoGigyaAccount : GigyaAccount() {',
+        '    var preferences: Map<String, Any?>? = null',
+        '}',
+        '',
+      ].join('\n'),
+      anchor: /class MainApplication :/,
+      offset: 0,
+      tag: '@allboatsrise/expo-gigya(accountSchema)',
+      comment: '//'
+    }).contents
+
+    config.modResults.contents = mergeContents({
+      src: config.modResults.contents,
+      newSrc: [
+        'GigyaSdkModule.setSchema(this, ExpoGigyaAccount::class.java)',
       ].join('\n'),
       anchor: /super\.onCreate\(\)/,
       offset: 1,
