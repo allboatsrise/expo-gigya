@@ -4,5 +4,5 @@ export type GigyaPluginProps = z.infer<typeof GigyaPluginPropsSchema>
 
 export const GigyaPluginPropsSchema = z.object({
   gigyaAndroidSdkVersion: z.string({error: 'Must provide SAP CDC (Gigya) Android Core SDK version.'}).default('7.4.1'),
-  gigyaSwiftSdkVersion: z.string({error: 'Must provide SAP CDC (Gigya) Swift Core Library version.'}).default('1.8.4'),
+  gigyaSwiftSdkVersion: z.string({error: 'Must provide SAP CDC (Gigya) Swift Core Library version.'}).default('1.8.7'),
 })

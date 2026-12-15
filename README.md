@@ -21,7 +21,7 @@ Add plugin to `app.json`/`app.plugin.js`:
         "@allboatsrise/expo-gigya",
         {
           "gigyaAndroidSdkVersion": "7.4.1",
-          "gigyaSwiftSdkVersion": "1.8.4"
+          "gigyaSwiftSdkVersion": "1.8.7"
         }
       ]
     ],
